@@ -14,3 +14,16 @@ df.drop(columns=["customerID"], inplace=True)
 
 print(df.info())
 print(df.isnull().sum())
+
+binary_columns = ["gender", "Partner", "Dependents", "PhoneService",
+                  "PaperlessBilling", "Churn"]
+
+for col in binary_columns:
+    df[col] = df[col].map({
+        "Female": 0, "Male": 1,
+        "No": 0, "Yes": 1
+    })
+
+df = pd.get_dummies(df, drop_first=True, dtype=int)
+
+df.to_csv("02_encoded_data.csv", index=False)
