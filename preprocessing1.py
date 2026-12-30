@@ -27,3 +27,15 @@ for col in binary_columns:
 df = pd.get_dummies(df, drop_first=True, dtype=int)
 
 df.to_csv("02_encoded_data.csv", index=False)
+
+from sklearn.preprocessing import StandardScaler
+
+df = pd.read_csv("02_encoded_data.csv")
+
+columns = ["tenure", "MonthlyCharges", "TotalCharges"]
+
+scaler = StandardScaler()
+
+df[columns] = scaler.fit_transform(df[columns])
+
+df.to_csv("03_scaled_data.csv", index=False)
